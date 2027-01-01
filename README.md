@@ -35,8 +35,10 @@ Blender glTF) sudah terpasang untuk uji loader dan gerak sendi, status
 menunggu penilaian LIAM, belum final dan belum diklaim mirip. Tombol
 Karakter v3 APOLLO membandingkan dengan karakter prosedural. File berisi
 varian outfit tumpang tindih (Hoodie/Polo, Jeans/Kargo, Sepatu Hitam/Merah,
-banyak mulut) tanpa skin/animasi bawaan; yang ditampilkan satu set dulu
-(Hoodie + Jeans + Sepatu Hitam + mulut senyum), gerak jalan diputar dari
+banyak mulut) tanpa skin/animasi bawaan; yang ditampilkan satu set sesuai
+character sheet atas ACC APOLLO (Polo putih OLFORGE STUDIO + Jeans gelap +
+Sepatu Merah Putih + mulut senyum; Hoodie, Kargo, Sepatu Hitam varian
+modular saja), gerak jalan diputar dari
 node sendi bernama. Karakter divisi menyusul dari APOLLO.
 
 ## Kantor hub + dunia konten siap pakai

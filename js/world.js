@@ -1108,8 +1108,10 @@ ZONES.toko = { center: new THREE.Vector3(480, 0, 0), label: 'Toko 3D OLForge Stu
 // ---------- karakter LIAM v3 dari APOLLO (uji loader, belum final) ----------
 // File assets/models/karakter-liam.glb kiriman APOLLO, status menunggu
 // penilaian LIAM. Varian outfit yang tumpang tindih di file (Hoodie/Polo,
-// Jeans/Kargo, Sepatu Hitam/Merah, banyak mulut) ditampilkan satu set dulu:
-// Hoodie + Jeans + Sepatu Hitam + mulut senyum. Tanpa skin/animasi bawaan,
+// Jeans/Kargo, Sepatu Hitam/Merah, banyak mulut) ditampilkan satu set sesuai
+// character sheet atas ACC APOLLO: Polo putih OLFORGE STUDIO + Jeans gelap +
+// Sepatu Merah Putih + mulut senyum. Hoodie, Kargo, Sepatu Hitam jadi varian
+// modular saja. Tanpa skin/animasi bawaan,
 // gerak jalan diputar dari node sendi bernama (Bahu, Siku, PangkalPaha, Lutut).
 let glbModel = null, glbJoints = {}, glbOn = true;
 new GLTFLoader().load('assets/models/karakter-liam.glb', (gltf) => {
@@ -1117,8 +1119,8 @@ new GLTFLoader().load('assets/models/karakter-liam.glb', (gltf) => {
   glbModel.traverse((o) => {
     if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
     const n = o.name || '';
-    if (n.startsWith('Atasan_Polo') || n.startsWith('Bawahan_Kargo') ||
-        n.startsWith('Sepatu_Merah') ||
+    if (n.startsWith('Atasan_Hoodie') || n.startsWith('Bawahan_Kargo') ||
+        n.startsWith('Sepatu_Hitam') ||
         (n.startsWith('Mulut_') && n !== 'Mulut_senyum')) o.visible = false;
     if (/^(Bahu|Siku|LenganAtas|LenganBawah|PangkalPaha|Lutut|Engkel|Kepala|Leher)/.test(n)) {
       glbJoints[n] = { obj: o, base: o.rotation.clone() };
