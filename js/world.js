@@ -557,8 +557,9 @@ function animateCharacter(c, t, dt, mode) {
 }
 
 // ---------- kontrol: orbit, jalan WASD, joystick sentuh ----------
-let camMode = 'orbit';
-let yaw = 0.1, pitch = 0.27, dist = 15;
+let camMode = 'follow'; // bawaan: kamera sesuai kontroler karakter
+let yaw = 0.1, pitch = 0.3, dist = 7.6;
+const ghostPos = new THREE.Vector3(0, 2.6, 9.5);
 const camTarget = new THREE.Vector3(0, 1.6, -0.6);
 const keys = {};
 addEventListener('keydown', (e) => { keys[e.key.toLowerCase()] = true; });
@@ -619,9 +620,18 @@ document.getElementById('btn-light').addEventListener('click', () => {
   document.getElementById('btn-light-label').textContent = lightMode === 'day' ? 'Senja' : 'Siang';
 });
 document.getElementById('btn-camera').addEventListener('click', () => {
-  camMode = camMode === 'orbit' ? 'follow' : 'orbit';
-  document.getElementById('btn-camera-label').textContent = camMode === 'orbit' ? 'Orbit' : 'Ikuti LIAM';
-  if (camMode === 'follow') dist = Math.min(dist, 7.5);
+  // Dua mode saja: kamera kontroler karakter (bawaan) dan Mode Hantu
+  // (kamera terbang bebas tanpa menggerakkan karakter).
+  camMode = camMode === 'follow' ? 'ghost' : 'follow';
+  document.getElementById('btn-camera-label').textContent =
+    camMode === 'follow' ? 'Mode Hantu' : 'Kamera LIAM';
+  if (camMode === 'ghost') {
+    ghostPos.copy(camera.position);
+    say('Mode Hantu: kamera terbang bebas pakai joystick/WASD, Q/E naik-turun. Karakter LIAM diam.', 3.6);
+  } else {
+    dist = 7.6;
+    say('Kamera kembali mengikuti LIAM.', 2.4);
+  }
 });
 const LINES = [
   'Selamat datang di Studio Olympus Forge.',
@@ -879,7 +889,8 @@ function teleport(to) {
   liam.root.position.set(zoneCenter.x, 0, zoneCenter.z + (to === 'studio' ? 2.6 : 5.6));
   liam.root.rotation.y = 0;
   camTarget.set(zoneCenter.x, 1.6, zoneCenter.z - 0.6);
-  yaw = 0.1; pitch = 0.3; dist = to === 'studio' ? 15 : 14;
+  yaw = 0.1; pitch = 0.3; dist = 7.6;
+  ghostPos.set(zoneCenter.x, 2.6, zoneCenter.z + 9.5);
   portalCooldown = 2.5;
   document.querySelectorAll('#teleport button').forEach((b) =>
     b.classList.toggle('active', b.dataset.zone === to));
@@ -1054,8 +1065,20 @@ function tick() {
     (keys.d ? 1 : 0) - (keys.a ? 1 : 0) + joy.x,
     (keys.s ? 1 : 0) - (keys.w ? 1 : 0) + joy.y,
   );
-  const moving = moveVec.length() > 0.14;
+  const moving = moveVec.length() > 0.14 && camMode === 'follow';
   walkBlend = THREE.MathUtils.lerp(walkBlend, moving ? 1 : 0, dt * 7);
+  if (camMode === 'ghost' && moveVec.length() > 0.05) {
+    const fwd = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+    const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+    const speed = (keys.shift ? 11 : 5.5) * dt;
+    ghostPos.addScaledVector(fwd, -moveVec.y * speed);
+    ghostPos.addScaledVector(right, moveVec.x * speed);
+    if (keys.e) ghostPos.y += speed;
+    if (keys.q) ghostPos.y -= speed;
+    ghostPos.y = THREE.MathUtils.clamp(ghostPos.y, 0.5, 16);
+    ghostPos.x = THREE.MathUtils.clamp(ghostPos.x, zoneCenter.x - 20, zoneCenter.x + 20);
+    ghostPos.z = THREE.MathUtils.clamp(ghostPos.z, zoneCenter.z - 20, zoneCenter.z + 20);
+  }
   if (moving) {
     moveVec.normalize();
     const sin = Math.sin(yaw), cos = Math.cos(yaw);
@@ -1101,26 +1124,32 @@ function tick() {
 
   if (speechTimer > 0) { speechTimer -= dt; if (speechTimer <= 0) speech.hidden = true; }
 
-  // kamera
-  if (camMode === 'follow') {
-    desiredTarget.set(liam.root.position.x, 1.55, liam.root.position.z);
-  } else {
-    desiredTarget.set(zoneCenter.x, 1.6, zoneCenter.z - 0.6);
-  }
-  camTarget.lerp(desiredTarget, Math.min(1, dt * 4));
+  // kamera: bawaan selalu mengikuti kontroler karakter LIAM
+  desiredTarget.set(liam.root.position.x, 1.55, liam.root.position.z);
+  camTarget.lerp(desiredTarget, Math.min(1, dt * (camMode === 'follow' ? 7 : 4)));
   const cx = camTarget.x + Math.sin(yaw) * Math.cos(pitch) * dist;
   const cy = camTarget.y + Math.sin(pitch) * dist;
   const cz = camTarget.z + Math.cos(yaw) * Math.cos(pitch) * dist;
-  if (currentZone === 'studio' || currentZone === 'rs') {
-    camera.position.set(
-      THREE.MathUtils.clamp(cx, zoneCenter.x - RW / 2 + 0.4, zoneCenter.x + RW / 2 - 0.4),
-      Math.min(cy, RH - 0.3),
-      THREE.MathUtils.clamp(cz, zoneCenter.z - RD / 2 + 0.4, zoneCenter.z + RD / 2 - 0.4),
+  if (camMode === 'ghost') {
+    camera.position.copy(ghostPos);
+    const look = new THREE.Vector3(
+      ghostPos.x - Math.sin(yaw) * Math.cos(pitch),
+      ghostPos.y - Math.sin(pitch) + 0.35,
+      ghostPos.z - Math.cos(yaw) * Math.cos(pitch),
     );
+    camera.lookAt(look);
   } else {
-    camera.position.set(cx, Math.max(cy, 1.2), cz);
+    if (currentZone === 'studio' || currentZone === 'rs') {
+      camera.position.set(
+        THREE.MathUtils.clamp(cx, zoneCenter.x - RW / 2 + 0.4, zoneCenter.x + RW / 2 - 0.4),
+        Math.min(cy, RH - 0.3),
+        THREE.MathUtils.clamp(cz, zoneCenter.z - RD / 2 + 0.4, zoneCenter.z + RD / 2 - 0.4),
+      );
+    } else {
+      camera.position.set(cx, Math.max(cy, 1.2), cz);
+    }
+    camera.lookAt(camTarget);
   }
-  camera.lookAt(camTarget);
   renderer.render(scene, camera);
 }
 

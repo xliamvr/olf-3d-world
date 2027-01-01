@@ -17,8 +17,11 @@ Jalur WebXR disiapkan untuk headset Quest dari browser pada tahap berikut.
   gerak jalan smooth, kedip, lip sync (tombol Bicara).
 - APOLLO (konten) idle menyapa di panggung SeleVerse,
   ATHENA (COO) idle cek tablet di meja kerja.
-- Kamera orbit (geser + cubit zoom) dan mode Ikuti LIAM.
-  Jalan: joystick sentuh di HP, WASD di laptop.
+- Kamera bawaan mengikuti kontroler karakter LIAM (third person):
+  joystick sentuh di HP / WASD di laptop menggerakkan LIAM, kamera ikut,
+  geser layar memutar kamera mengelilingi LIAM, cubit untuk zoom.
+  Satu-satunya pengecualian Mode Hantu: kamera terbang bebas
+  (joystick/WASD + Q/E naik-turun) tanpa menggerakkan karakter.
 - Ruang podcast: meja bundar, dua kursi, dua mic boom, layar latar
   The Daily Unlocked.
 - Papan jadwal konten hari ini di dinding kanan. Jam tayang menunggu
