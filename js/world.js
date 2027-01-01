@@ -3,6 +3,7 @@
 // karakter LIAM (bisa jalan), APOLLO & ATHENA idle di pos masing-masing.
 // Semua aset prosedural buatan sendiri (legal, tanpa unduhan model).
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const CONFIG = {
   room: { w: 26, d: 18, h: 6.4 },
@@ -1104,6 +1105,64 @@ ZONES.toko = { center: new THREE.Vector3(480, 0, 0), label: 'Toko 3D OLForge Stu
   zoneSign('KANTOR', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
 }
 
+// ---------- karakter LIAM v3 dari APOLLO (uji loader, belum final) ----------
+// File assets/models/karakter-liam.glb kiriman APOLLO, status menunggu
+// penilaian LIAM. Varian outfit yang tumpang tindih di file (Hoodie/Polo,
+// Jeans/Kargo, Sepatu Hitam/Merah, banyak mulut) ditampilkan satu set dulu:
+// Hoodie + Jeans + Sepatu Hitam + mulut senyum. Tanpa skin/animasi bawaan,
+// gerak jalan diputar dari node sendi bernama (Bahu, Siku, PangkalPaha, Lutut).
+let glbModel = null, glbJoints = {}, glbOn = true;
+new GLTFLoader().load('assets/models/karakter-liam.glb', (gltf) => {
+  glbModel = gltf.scene;
+  glbModel.traverse((o) => {
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+    const n = o.name || '';
+    if (n.startsWith('Atasan_Polo') || n.startsWith('Bawahan_Kargo') ||
+        n.startsWith('Sepatu_Merah') ||
+        (n.startsWith('Mulut_') && n !== 'Mulut_senyum')) o.visible = false;
+    if (/^(Bahu|Siku|LenganAtas|LenganBawah|PangkalPaha|Lutut|Engkel|Kepala|Leher)/.test(n)) {
+      glbJoints[n] = { obj: o, base: o.rotation.clone() };
+    }
+  });
+  const bbox = new THREE.Box3().setFromObject(glbModel);
+  const size = bbox.getSize(new THREE.Vector3());
+  const scale = 1.82 / Math.max(size.y, 0.001);
+  glbModel.scale.setScalar(scale);
+  const center = bbox.getCenter(new THREE.Vector3());
+  glbModel.position.set(-center.x * scale, -bbox.min.y * scale, -center.z * scale);
+  const holder = new THREE.Group();
+  holder.add(glbModel);
+  holder.rotation.y = 0; // model menghadap +Z, searah karakter prosedural
+  liam.root.add(holder);
+  glbModel = holder;
+  liam.body.visible = false;
+  say('Karakter LIAM v3 dari APOLLO terpasang untuk uji. Belum final, menunggu penilaianmu.', 4);
+}, undefined, (err) => {
+  console.error('GLB gagal dimuat', err);
+  say('Karakter v3 gagal dimuat, tetap pakai karakter prosedural.', 3.6);
+});
+document.getElementById('btn-glb').addEventListener('click', (e) => {
+  glbOn = !glbOn;
+  if (glbModel) glbModel.visible = glbOn;
+  liam.body.visible = !glbOn || !glbModel;
+  e.currentTarget.textContent = glbOn ? 'Karakter v3 APOLLO: uji' : 'Karakter prosedural';
+});
+function animateGlb(t) {
+  if (!glbModel || !glbOn) return;
+  const walk = walkBlend;
+  const s = Math.sin(t * 7.2), s2 = Math.sin(t * 7.2 + Math.PI);
+  const set = (name, x) => {
+    const j = glbJoints[name];
+    if (j) j.obj.rotation.x = j.base.x + x;
+  };
+  set('PangkalPaha_L', s * 0.55 * walk); set('PangkalPaha_R', s2 * 0.55 * walk);
+  set('Lutut_L', Math.max(0, -s) * 0.7 * walk); set('Lutut_R', Math.max(0, -s2) * 0.7 * walk);
+  set('Bahu_L', s2 * 0.45 * walk + Math.sin(t * 1.7) * 0.05);
+  set('Bahu_R', s * 0.45 * walk - Math.sin(t * 1.7) * 0.05);
+  set('Siku_L', -0.3 * walk); set('Siku_R', -0.3 * walk);
+  glbModel.position.y = Math.abs(Math.cos(t * 7.2)) * 0.05 * walk + Math.sin(t * 1.7) * 0.012;
+}
+
 // ---------- Mode Syuting untuk APOLLO ----------
 // UI bersih, preset sudut kamera, rekam adegan jadi file video (WebM)
 // langsung dari browser. APOLLO membuka link yang sama, teleport ke dunia
@@ -1207,6 +1266,7 @@ function tick() {
     liam.root.rotation.y += diff * Math.min(1, dt * 9);
   }
   animateCharacter(liam, t, dt, walkBlend > 0.45 ? 'walk' : 'idle');
+  animateGlb(t);
   animateCharacter(apollo, t, dt, 'present');
   animateCharacter(athena, t, dt, 'tablet');
   for (const fn of animatedProps) fn(t);

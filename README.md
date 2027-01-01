@@ -30,9 +30,14 @@ Jalur WebXR disiapkan untuk headset Quest dari browser pada tahap berikut.
 
 Semua aset prosedural buatan sendiri, legal, tanpa unduhan model.
 Wordmark dinding masih teks; file logo resmi Olympus Forge belum dipasang.
-Karakter di prototipe ini prosedural sementara: karakter final LIAM dan
-divisi dikirim APOLLO (ia yang memegang character sheet-nya), lalu dipasang
-menggantikan yang ini tanpa mengubah dunianya.
+Karakter LIAM v3 kiriman APOLLO (`assets/models/karakter-liam.glb`, 1,2 MB,
+Blender glTF) sudah terpasang untuk uji loader dan gerak sendi, status
+menunggu penilaian LIAM, belum final dan belum diklaim mirip. Tombol
+Karakter v3 APOLLO membandingkan dengan karakter prosedural. File berisi
+varian outfit tumpang tindih (Hoodie/Polo, Jeans/Kargo, Sepatu Hitam/Merah,
+banyak mulut) tanpa skin/animasi bawaan; yang ditampilkan satu set dulu
+(Hoodie + Jeans + Sepatu Hitam + mulut senyum), gerak jalan diputar dari
+node sendi bernama. Karakter divisi menyusul dari APOLLO.
 
 ## Kantor hub + dunia konten siap pakai
 
