@@ -41,3 +41,11 @@ html,body{height:100%;overflow:hidden;background:#0b0b10;font-family:Inter,syste
 .asset-grid button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#f5f1e6;border-radius:12px;padding:11px 8px;font-size:12.5px;font-weight:700;cursor:pointer}
 .asset-grid button:active{transform:scale(.97);border-color:#d8b45a}
 #assets .asset-note{font-size:11px;opacity:.85}
+
+#btn-shoot{position:fixed;left:14px;top:calc(122px + env(safe-area-inset-top));border:1px solid rgba(255,138,138,.65);background:rgba(12,12,18,.78);color:#ffb3b3;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px);z-index:4}
+body.shooting #hud-top,body.shooting #outfit,body.shooting #teleport,body.shooting #btn-assets,body.shooting #btn-shoot,body.shooting #assets,body.shooting #hint{display:none}
+#shoot-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:6px;background:rgba(12,12,18,.8);border:1px solid rgba(255,138,138,.55);border-radius:999px;padding:6px 8px;backdrop-filter:blur(8px);max-width:97vw;overflow-x:auto;scrollbar-width:none;z-index:6}
+#shoot-bar[hidden]{display:none}
+#shoot-bar button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#f5f1e6;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+#btn-record{border-color:#ff5a5a;color:#ffb3b3}
+#btn-record.recording{background:#a01828;color:#fff}

@@ -1102,6 +1102,57 @@ ZONES.toko = { center: new THREE.Vector3(480, 0, 0), label: 'Toko 3D OLForge Stu
   zoneSign('KANTOR', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
 }
 
+// ---------- Mode Syuting untuk APOLLO ----------
+// UI bersih, preset sudut kamera, rekam adegan jadi file video (WebM)
+// langsung dari browser. APOLLO membuka link yang sama, teleport ke dunia
+// yang dibutuhkan, tambah aset, lalu syuting di sana.
+const shootBar = document.getElementById('shoot-bar');
+document.getElementById('btn-shoot').addEventListener('click', () => {
+  document.body.classList.add('shooting');
+  shootBar.hidden = false;
+  say('Mode Syuting: UI bersih. Pilih sudut kamera, lalu Rekam.', 3.2);
+});
+document.getElementById('btn-shoot-exit').addEventListener('click', () => {
+  document.body.classList.remove('shooting');
+  shootBar.hidden = true;
+});
+document.querySelectorAll('#shoot-bar button[data-shot]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const face = liam.root.rotation.y;
+    if (btn.dataset.shot === 'depan') { yaw = face; pitch = 0.16; dist = 5.2; }
+    if (btn.dataset.shot === 'samping') { yaw = face + Math.PI / 2; pitch = 0.24; dist = 6.4; }
+    if (btn.dataset.shot === 'atas') { yaw = face + 0.6; pitch = 0.95; dist = 10.5; }
+    if (camMode !== 'follow') {
+      camMode = 'follow';
+      document.getElementById('btn-camera-label').textContent = 'Mode Hantu';
+    }
+  });
+});
+let recorder = null, recordChunks = [];
+document.getElementById('btn-record').addEventListener('click', (e) => {
+  const btn = e.currentTarget;
+  if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
+  if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+    say('Browser ini belum bisa merekam canvas. Pakai Chrome terbaru.', 3.6);
+    return;
+  }
+  recordChunks = [];
+  recorder = new MediaRecorder(canvas.captureStream(30), { mimeType: 'video/webm' });
+  recorder.ondataavailable = (ev) => { if (ev.data.size) recordChunks.push(ev.data); };
+  recorder.onstop = () => {
+    btn.textContent = 'Rekam'; btn.classList.remove('recording');
+    const blob = new Blob(recordChunks, { type: 'video/webm' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `olf-syuting-${currentZone}-${Date.now()}.webm`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    say('Rekaman selesai, file video diunduh.', 3);
+  };
+  recorder.start();
+  btn.textContent = 'Berhenti Rekam'; btn.classList.add('recording');
+});
+
 // tautan langsung per dunia, mis. ?zone=gunung (untuk audit / dibagikan)
 const startZone = new URLSearchParams(location.search).get('zone');
 if (new URLSearchParams(location.search).get('assets')) document.getElementById('assets').hidden = false;
