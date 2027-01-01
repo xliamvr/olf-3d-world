@@ -30,9 +30,9 @@ renderer.toneMappingExposure = 1.05;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xbfd9e8);
-scene.fog = new THREE.Fog(0xbfd9e8, 34, 70);
+scene.fog = new THREE.Fog(0xbfd9e8, 55, 200);
 
-const camera = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, 0.1, 120);
+const camera = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, 0.1, 520);
 
 // ---------- pencahayaan siang / senja ----------
 const hemi = new THREE.HemisphereLight(0xeaf4ff, 0x8a7a5c, 0.95);
@@ -677,9 +677,9 @@ apollo.talking = 3; athena.talking = 0;
 // APOLLO nanti menggantikan karakter prosedural ini.
 const ZONES = {
   studio: { center: new THREE.Vector3(0, 0, 0), label: 'Kantor Studio' },
-  gunung: { center: new THREE.Vector3(80, 0, 0), label: 'Gunung Olympus' },
-  hutan:  { center: new THREE.Vector3(160, 0, 0), label: 'Hutan' },
-  laut:   { center: new THREE.Vector3(240, 0, 0), label: 'Laut & Pantai' },
+  gunung: { center: new THREE.Vector3(560, 0, -84), label: 'Gunung Olympus' },
+  hutan:  { center: new THREE.Vector3(470, 0, -32), label: 'Hutan' },
+  laut:   { center: new THREE.Vector3(650, 0, 36), label: 'Laut & Pantai' },
   rs:     { center: new THREE.Vector3(320, 0, 0), label: 'Rumah Sakit · Jantung' },
 };
 let currentZone = 'studio';
@@ -747,8 +747,8 @@ portalRing(9.6, 0, 7.9, 'rs', 0xff8a8a);      zoneSign('RUMAH SAKIT', 'portal ja
   const flag = box(1.25, 0.72, 0.03, mat(0xc99b3f, 0.7), 0.65, 2.8, -2.5); g.add(flag);
   animatedProps.push((t) => { flag.rotation.y = Math.sin(t * 2.4) * 0.22; });
   zoneSign('GUNUNG OLYMPUS', 'dunia konten', c.x, 5.4, c.z - 4, '#9fd8ff');
-  portalRing(c.x + 8.6, 0, c.z + 6.2, 'studio');
-  zoneSign('KANTOR', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
+  portalRing(c.x + 8.6, 0, c.z + 6.2, 'kota');
+  zoneSign('KOTA', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
 }
 // --- Hutan ---
 {
@@ -771,8 +771,8 @@ portalRing(9.6, 0, 7.9, 'rs', 0xff8a8a);      zoneSign('RUMAH SAKIT', 'portal ja
     rock.position.set(-13 + rnd() * 26, 0.22, -9 + rnd() * 17); rock.castShadow = true; g.add(rock);
   }
   zoneSign('HUTAN', 'dunia konten', c.x, 5.2, c.z - 4, '#7be495');
-  portalRing(c.x + 8.6, 0, c.z + 6.2, 'studio');
-  zoneSign('KANTOR', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
+  portalRing(c.x + 8.6, 0, c.z + 6.2, 'kota');
+  zoneSign('KOTA', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
 }
 // --- Laut ---
 {
@@ -804,8 +804,8 @@ portalRing(9.6, 0, 7.9, 'rs', 0xff8a8a);      zoneSign('RUMAH SAKIT', 'portal ja
     g.add(palm);
   }
   zoneSign('LAUT & PANTAI', 'dunia konten', c.x, 5.2, c.z - 4, '#5ec8e6');
-  portalRing(c.x + 8.6, 0, c.z + 6.2, 'studio');
-  zoneSign('KANTOR', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
+  portalRing(c.x + 8.6, 0, c.z + 6.2, 'kota');
+  zoneSign('KOTA', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
 }
 // --- Rumah Sakit: ruang jantung ---
 {
@@ -884,7 +884,7 @@ portalRing(9.6, 0, 7.9, 'rs', 0xff8a8a);      zoneSign('RUMAH SAKIT', 'portal ja
   zoneSign('JANTUNG', 'subjek explainer', c.x + 0.6, 4.6, c.z - 3.2, '#ff8a8a');
   zoneSign('RUMAH SAKIT', 'dunia konten', c.x, 5.6, c.z - 6, '#ff8a8a');
   portalRing(c.x + 8.6, 0, c.z + 6.2, 'studio', 0xff8a8a);
-  zoneSign('KANTOR', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
+  zoneSign('KOTA', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
 }
 
 let portalCooldown = 0;
@@ -943,7 +943,7 @@ document.querySelectorAll('#teleport button').forEach((btn) => {
 }
 
 // --- dunia Rumah ---
-ZONES.rumah = { center: new THREE.Vector3(400, 0, 0), label: 'Rumah' };
+ZONES.rumah = { center: new THREE.Vector3(560, 0, 86), label: 'Rumah' };
 {
   const c = ZONES.rumah.center, g = new THREE.Group(); g.position.copy(c); scene.add(g);
   g.add(cyl(17, 18, 0.4, mat(0x4a7a45, 1), 0, -0.2, 0, 44));
@@ -974,7 +974,7 @@ ZONES.rumah = { center: new THREE.Vector3(400, 0, 0), label: 'Rumah' };
   g.add(bench);
   zoneSign('RUMAH', 'dunia konten', c.x, 7.3, c.z - 4.6, '#ffd9a0');
   portalRing(c.x + 8.6, 0, c.z + 6.2, 'studio', 0xffd9a0);
-  zoneSign('KANTOR', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
+  zoneSign('KOTA', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
 }
 
 // --- perpustakaan aset: builder prosedural yang bisa dimunculkan di mana saja ---
@@ -1051,7 +1051,7 @@ document.getElementById('btn-assets').addEventListener('click', () => {
 
 
 // --- Toko 3D OLForge Studio (publik, beda dengan studio OLF yang privat) ---
-ZONES.toko = { center: new THREE.Vector3(480, 0, 0), label: 'Toko 3D OLForge Studio' };
+ZONES.toko = { center: new THREE.Vector3(760, 0, 0), label: 'Toko 3D OLForge Studio' };
 {
   const c = ZONES.toko.center, g = new THREE.Group(); g.position.copy(c); scene.add(g);
   const shopFloor = new THREE.Mesh(new THREE.PlaneGeometry(24, 17), mat(0x17171f, 0.4, 0.25));
@@ -1105,8 +1105,8 @@ ZONES.toko = { center: new THREE.Vector3(480, 0, 0), label: 'Toko 3D OLForge Stu
   note.scale.set(3.1, 0.97, 1); note.position.set(0, 3.5, 1.8); g.add(note);
   plant(c.x - 10.6, c.z + 5.5, 1.1); plant(c.x + 10.6, c.z + 5.5, 1.1);
   zoneSign('TOKO 3D', 'publik untuk pembeli', c.x, 6.9, c.z - 6, '#ffd977');
-  portalRing(c.x + 8.6, 0, c.z + 6.2, 'studio');
-  zoneSign('KANTOR', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
+  portalRing(c.x + 8.6, 0, c.z + 6.2, 'kota');
+  zoneSign('KOTA', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
 }
 
 
@@ -1118,7 +1118,29 @@ ZONES.kota = { center: new THREE.Vector3(560, 0, 0), label: 'Kota Olympus' };
   const c = ZONES.kota.center, g = new THREE.Group(); g.position.copy(c); scene.add(g);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(96, 96), mat(0x4a5a48, 1));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; ground.receiveShadow = true; g.add(ground);
-  const asphalt = mat(0x33303a, 0.95), sidewalk = mat(0xd8cfb8, 1), lineMat = mat(0xe9c766, 0.8); // jalan batu kerajaan, garis emas
+  // Jalan Yunani kuno (Panathenaic Way / Marble Street Ephesus): lempeng
+  // marmer persegi besar, alur roda kereta, kerb batu di tepi. Bukan aspal.
+  const pavingTex = canvasTexture(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#cfc4a8'; ctx.fillRect(0, 0, w, h);
+    const rows = 4, cols = 3;
+    for (let r = 0; r < rows; r++) for (let col = 0; col < cols; col++) {
+      const shade = 196 + Math.floor(rnd() * 34);
+      ctx.fillStyle = `rgb(${shade},${shade - 12},${shade - 44})`;
+      const off = r % 2 ? w / cols / 2 : 0;
+      ctx.fillRect(((col * w / cols + off) % w) + 3, r * h / rows + 3, w / cols - 6, h / rows - 6);
+      ctx.strokeStyle = 'rgba(120,104,74,.55)'; ctx.lineWidth = 2;
+      for (let v = 0; v < 4; v++) {
+        ctx.beginPath();
+        const vx = col * w / cols + rnd() * w / cols, vy = r * h / rows + rnd() * h / rows;
+        ctx.moveTo(vx, vy); ctx.lineTo(vx + 30 - rnd() * 60, vy + 22 - rnd() * 44); ctx.stroke();
+      }
+    }
+    ctx.fillStyle = 'rgba(90,76,52,.5)';
+    ctx.fillRect(w * 0.30, 0, 9, h); ctx.fillRect(w * 0.66, 0, 9, h); // alur roda kereta
+  });
+  pavingTex.wrapS = pavingTex.wrapT = THREE.RepeatWrapping; pavingTex.repeat.set(3, 30);
+  const asphalt = new THREE.MeshStandardMaterial({ map: pavingTex, roughness: 0.82 });
+  const sidewalk = mat(0xd8cfb8, 1), lineMat = mat(0xe9c766, 0.8);
   // jalan silang utama + jalan melingkar blok
   for (const [w, d, x, z] of [[9, 96, 0, 0], [96, 9, 0, 0], [7, 96, -24, 0], [7, 96, 24, 0], [96, 7, 0, -24], [96, 7, 0, 24]]) {
     const road = new THREE.Mesh(new THREE.PlaneGeometry(w, d), asphalt);
@@ -1222,14 +1244,17 @@ ZONES.kota = { center: new THREE.Vector3(560, 0, 0), label: 'Kota Olympus' };
     animatedProps.push((t) => { const f = 1 + Math.sin(t * 9 + x * 3 + z) * 0.16; flame.scale.set(f, 1 + Math.sin(t * 11 + z * 2) * 0.2, f); });
   }
   for (const [x, z] of [[-7, -20], [7, -20], [-7, 20], [7, 20], [-20, -7], [20, -7], [-20, 7], [20, 7], [-7, -36], [7, 36]]) tree(x, z, 0.85, g);
-  const carCols = [0xc0392b, 0x2456a6, 0xe8e8e8, 0x1c1c22, 0xc99b3f, 0x2e7a5a];
-  [[3.1, -18, 0], [-3.1, 18, Math.PI], [18, 3.1, Math.PI / 2], [-18, -3.1, -Math.PI / 2], [3.1, 33, 0], [-33, 3.1, Math.PI / 2]].forEach(([x, z, ry], i) => {
-    const car = new THREE.Group(); car.position.set(x, 0, z); car.rotation.y = ry; g.add(car);
-    car.add(box(1.8, 0.55, 4.1, mat(carCols[i], 0.35, 0.5), 0, 0.55, 0));
-    car.add(box(1.6, 0.5, 2.1, mat(0x14181f, 0.2, 0.6), 0, 1.05, -0.15));
-    for (const [wx, wz] of [[-0.85, 1.35], [0.85, 1.35], [-0.85, -1.35], [0.85, -1.35]]) {
-      const wheel = cyl(0.34, 0.34, 0.24, mat(0x101014, 0.9), wx, 0.34, wz, 14);
-      wheel.rotation.z = Math.PI / 2; car.add(wheel);
+  // kereta kuda kerajaan parkir di tepi jalan marmer
+  [[3.4, -18, 0], [-3.4, 18, Math.PI], [18, 3.4, Math.PI / 2], [-18, -3.4, -Math.PI / 2]].forEach(([x, z, ry]) => {
+    const cart = new THREE.Group(); cart.position.set(x, 0, z); cart.rotation.y = ry; g.add(cart);
+    cart.add(box(1.7, 0.5, 2.4, mat(0x7a5230, 0.9), 0, 0.95, 0));
+    cart.add(box(1.85, 0.16, 2.55, GOLD, 0, 1.28, 0, false));
+    cart.add(box(1.5, 0.55, 0.14, mat(0x5a3a7a, 0.85), 0, 1.45, -1.12));
+    for (const sx of [-1, 1]) {
+      const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.09, 8, 20), mat(0x4a2f1a, 0.9));
+      wheel.position.set(sx * 0.95, 0.62, 0.2); wheel.rotation.y = Math.PI / 2; wheel.castShadow = true; cart.add(wheel);
+      const shaft = cyl(0.045, 0.045, 2.2, mat(0x5a3d22, 0.9), sx * 0.55, 0.85, 2.1, 8);
+      shaft.rotation.x = Math.PI / 2 - 0.18; cart.add(shaft);
     }
   });
   // gerbang distrik: Bifrost Asgard di timur, gerbang Tartarus di barat,
@@ -1258,6 +1283,37 @@ ZONES.kota = { center: new THREE.Vector3(560, 0, 0), label: 'Kota Olympus' };
   const plazaRing = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.09, 10, 56),
     new THREE.MeshStandardMaterial({ color: 0xffd977, emissive: 0xffb63f, emissiveIntensity: 1.2 }));
   plazaRing.rotation.x = Math.PI / 2; plazaRing.position.y = 0.06; g.add(plazaRing);
+  // tanah penghubung satu dunia: kota, gunung, hutan, laut, rumah terlihat
+  // dan bisa dicapai jalan kaki dari jalan kota
+  const land = new THREE.Mesh(new THREE.PlaneGeometry(360, 300), mat(0x4a6a44, 1));
+  land.rotation.x = -Math.PI / 2; land.position.set(0, -0.06, 0); land.receiveShadow = true; g.add(land);
+  const linkRoad = (w, d, x, z, ry = 0) => {
+    const r = new THREE.Mesh(new THREE.PlaneGeometry(w, d), asphalt);
+    r.rotation.x = -Math.PI / 2; r.rotation.z = ry; r.position.set(x, 0.015, z); r.receiveShadow = true; g.add(r);
+  };
+  linkRoad(8, 62, 0, -62);          // ke Gunung Olympus (utara)
+  linkRoad(8, 62, 0, 62);           // ke Rumah (selatan)
+  linkRoad(64, 8, -72, -32);        // ke Hutan (barat)
+  linkRoad(64, 8, 72, 36);          // ke Laut (timur)
+  linkRoad(8, 34, -40, -16); linkRoad(8, 38, 40, 18);
+  // jalan distrik Asgard: jembatan emas Bifrost, bukan aspal
+  const bifrostRoad = new THREE.Mesh(new THREE.PlaneGeometry(30, 8.6),
+    new THREE.MeshStandardMaterial({ color: 0xc99b3f, roughness: 0.3, metalness: 0.55, emissive: 0x8a5a10, emissiveIntensity: 0.35 }));
+  bifrostRoad.rotation.x = -Math.PI / 2; bifrostRoad.position.set(33, 0.04, 0); g.add(bifrostRoad);
+  rainbow.forEach((col, i) => {
+    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(30, 0.85),
+      new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.55, transparent: true, opacity: 0.75 }));
+    stripe.rotation.x = -Math.PI / 2; stripe.position.set(33, 0.055, -3.2 + i * 1.28); g.add(stripe);
+  });
+  // jalan distrik Tartarus: obsidian hitam retak lava
+  const obsidian = new THREE.Mesh(new THREE.PlaneGeometry(30, 8.6), mat(0x17101f, 0.55, 0.2));
+  obsidian.rotation.x = -Math.PI / 2; obsidian.position.set(-33, 0.04, 0); g.add(obsidian);
+  for (let i = 0; i < 16; i++) {
+    const lava = box(1.6 + rnd() * 2.6, 0.03, 0.16,
+      new THREE.MeshStandardMaterial({ color: 0xff5a2a, emissive: 0xff3d00, emissiveIntensity: 1.7 }),
+      -46 + rnd() * 26, 0.06, -3.6 + rnd() * 7.2, false);
+    lava.rotation.y = rnd() * Math.PI; g.add(lava);
+  }
   zoneSign('OLYMPUS', 'plaza kerajaan Olympus Forge', c.x, 8.2, c.z - 9);
   zoneSign('KOTA OLYMPUS', 'kerajaan Olympus · Asgard · Tartarus', c.x, 10.5, c.z - 18);
 }
@@ -1406,13 +1462,13 @@ function tick() {
     if (keys.e) ghostPos.y += speed;
     if (keys.q) ghostPos.y -= speed;
     ghostPos.y = THREE.MathUtils.clamp(ghostPos.y, 0.5, 16);
-    ghostPos.x = THREE.MathUtils.clamp(ghostPos.x, zoneCenter.x - 20, zoneCenter.x + 20);
-    ghostPos.z = THREE.MathUtils.clamp(ghostPos.z, zoneCenter.z - 20, zoneCenter.z + 20);
+    ghostPos.x = THREE.MathUtils.clamp(ghostPos.x, zoneCenter.x - 110, zoneCenter.x + 110);
+    ghostPos.z = THREE.MathUtils.clamp(ghostPos.z, zoneCenter.z - 110, zoneCenter.z + 110);
   }
   // kontroler smooth ala GTA: akselerasi halus, badan berputar mengikuti
   // arah jalan/kamera tanpa patah, kamera pelan-pelan sejajar di belakang
   // badan saat jalan (jeda sesudah kamera digeser manual).
-  const ZONE_BOUNDS = { studio: [11.6, 7.6], rs: [11.6, 7.6], toko: [11.2, 7.8], kota: [42, 42] };
+  const ZONE_BOUNDS = { studio: [11.6, 7.6], rs: [11.6, 7.6], toko: [11.2, 7.8], kota: [105, 105] };
   const [bx, bz] = ZONE_BOUNDS[currentZone] || [15.5, 15.5];
   const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   if (camMode === 'follow') {
