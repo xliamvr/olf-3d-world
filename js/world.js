@@ -1042,6 +1042,66 @@ document.getElementById('btn-assets').addEventListener('click', () => {
   assetsPanel.hidden = !assetsPanel.hidden;
 });
 
+
+// --- Toko 3D OLForge Studio (publik, beda dengan studio OLF yang privat) ---
+ZONES.toko = { center: new THREE.Vector3(480, 0, 0), label: 'Toko 3D OLForge Studio' };
+{
+  const c = ZONES.toko.center, g = new THREE.Group(); g.position.copy(c); scene.add(g);
+  const shopFloor = new THREE.Mesh(new THREE.PlaneGeometry(24, 17), mat(0x17171f, 0.4, 0.25));
+  shopFloor.rotation.x = -Math.PI / 2; shopFloor.receiveShadow = true; g.add(shopFloor);
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(24, 6.4), mat(0xf2ecdc, 0.92));
+  back.position.set(0, 3.2, -8.5); g.add(back);
+  for (const side of [-1, 1]) {
+    const sideWall = new THREE.Mesh(new THREE.PlaneGeometry(17, 6.4), mat(0xe6dcc4, 0.92));
+    sideWall.position.set(12 * side, 3.2, 0); sideWall.rotation.y = -Math.PI / 2 * side; g.add(sideWall);
+  }
+  const signTex = canvasTexture(2048, 430, (ctx, w, h) => {
+    ctx.fillStyle = '#101018'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#c99b3f'; ctx.lineWidth = 6; ctx.strokeRect(18, 18, w - 36, h - 36);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#e9c766';
+    ctx.font = '800 150px Georgia, serif'; ctx.fillText('OLForge STUDIO', w / 2, 200);
+    ctx.fillStyle = '#f5f1e6'; ctx.font = '600 56px Georgia, serif';
+    ctx.fillText('T O K O   3 D', w / 2, 318);
+  });
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(11, 2.3),
+    new THREE.MeshStandardMaterial({ map: signTex, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: 0.4 }));
+  sign.position.set(0, 4.9, -8.42); g.add(sign);
+  // etalase produk per kategori jasa OLForge, tanpa harga karangan
+  const products = [
+    ['EXCEL', 'Stok Toko Kecil', 0x1f7a4d, -8.4],
+    ['KATALOG', 'Katalog produk', 0x24365e, -4.2],
+    ['WEBSITE', 'Website usaha', 0x7a1f2b, 0],
+    ['TEMPLATE', 'Template pakai ulang', 0x5a3a7a, 4.2],
+    ['SOSMED', 'Konten sosmed', 0xa85a18, 8.4],
+  ];
+  for (const [cat, name, color, x] of products) {
+    const stand = new THREE.Group(); stand.position.set(x, 0, -4.6); g.add(stand);
+    stand.add(cyl(0.85, 1.0, 0.95, mat(0x1d1d27, 0.55, 0.3), 0, 0.48, 0, 28));
+    const ringTop = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.035, 10, 48),
+      new THREE.MeshStandardMaterial({ color: 0xffd977, emissive: 0xffb63f, emissiveIntensity: 1.3 }));
+    ringTop.rotation.x = Math.PI / 2; ringTop.position.y = 0.97; stand.add(ringTop);
+    const item = box(0.95, 1.25, 0.14, mat(color, 0.55, 0.15), 0, 1.75, 0);
+    item.rotation.y = 0.35; stand.add(item);
+    const itemFace = box(0.78, 1.05, 0.03, mat(0xf5f1e6, 0.7), 0.1, 1.75, 0.09, false);
+    itemFace.rotation.y = 0.35; stand.add(itemFace);
+    animatedProps.push((t) => { item.rotation.y = 0.35 + Math.sin(t * 0.9 + x) * 0.28; item.position.y = 1.75 + Math.sin(t * 1.6 + x) * 0.06; });
+    const lbl = labelSprite(cat, name, '#ffd977');
+    lbl.scale.set(2.15, 0.67, 1); lbl.position.set(x, 3.15, -4.6); g.add(lbl);
+  }
+  // meja kasir
+  const counter = new THREE.Group(); counter.position.set(0, 0, 1.8); g.add(counter);
+  counter.add(box(4.6, 1.05, 1.1, mat(0x14141c, 0.6, 0.25), 0, 0.53, 0));
+  counter.add(box(4.8, 0.09, 1.25, GOLD, 0, 1.1, 0));
+  const kasir = labelSprite('KASIR', 'checkout menyusul', '#ffd977');
+  kasir.scale.set(2.2, 0.69, 1); kasir.position.set(0, 2.15, 1.8); g.add(kasir);
+  const note = labelSprite('Harga & checkout', 'menunggu keputusan LIAM', '#9fd8ff');
+  note.scale.set(3.1, 0.97, 1); note.position.set(0, 3.5, 1.8); g.add(note);
+  plant(c.x - 10.6, c.z + 5.5, 1.1); plant(c.x + 10.6, c.z + 5.5, 1.1);
+  zoneSign('TOKO 3D', 'publik untuk pembeli', c.x, 6.9, c.z - 6, '#ffd977');
+  portalRing(c.x + 8.6, 0, c.z + 6.2, 'studio');
+  zoneSign('KANTOR', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
+}
+
 // tautan langsung per dunia, mis. ?zone=gunung (untuk audit / dibagikan)
 const startZone = new URLSearchParams(location.search).get('zone');
 if (new URLSearchParams(location.search).get('assets')) document.getElementById('assets').hidden = false;

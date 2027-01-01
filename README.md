@@ -60,6 +60,25 @@ aset yang dibahas (mis. jantung), dunia tidak di-render ulang.
 Tiap dunia punya portal pulang ke Kantor. Tautan langsung per dunia:
 `?zone=gunung`, `?zone=hutan`, `?zone=laut`, `?zone=rs`, `?zone=rumah`.
 
+## Domain dan toko 3D publik
+
+Bisa di-hosting di domain sendiri. Rencana alamat sesudah domain
+`olforgestudio.com` dibeli (keputusan LIAM: Maret 2027, jangan ditagih
+sebelum itu), satu domain tiga pintu:
+
+- `olforgestudio.com` — website 2D publik yang sudah live
+  (profil, portofolio, katalog).
+- `toko.olforgestudio.com` — Toko 3D publik untuk banyak pembeli:
+  etalase produk per kategori (Excel, Katalog, Website, Template, Sosmed),
+  pengunjung jalan-jalan di toko, checkout diarahkan ke Lynk.id sesudah
+  LIAM mengunci produk, harga, dan akun Lynk-nya. Prototipe zonanya sudah
+  ada di dunia ini (tombol Teleport: Toko 3D, atau `?zone=toko`), tanpa
+  harga karangan.
+- `studio.olforgestudio.com` — Studio Metaverse OLF privat, hanya
+  Olympus Forge lewat Cloudflare Access.
+
+Semuanya di Cloudflare Pages yang sama, subdomain tinggal diarahkan.
+
 ## Bentuk yang dipilih
 
 Website 3D, bukan aplikasi native dulu: masuk cukup klik link dari HP,
