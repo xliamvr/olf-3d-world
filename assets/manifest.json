@@ -1,0 +1,23 @@
+{
+  "nama": "Perpustakaan Aset Olympus Forge",
+  "aturan": "Aset dikumpulkan sekali di sini. APOLLO tinggal memunculkan aset yang dibutuhkan di dunia mana pun (Kantor, Gunung, Hutan, Laut, Rumah Sakit, Rumah), dunia tidak di-render ulang. Bahas jantung: tambah aset jantung saja, alat lain sudah tersedia.",
+  "cara_tambah_aset": [
+    "Model Blender/3ds diekspor ke .glb, simpan di assets/models/",
+    "Daftarkan satu baris di daftar aset di bawah (id, nama, kategori, file, sumber, lisensi)",
+    "HEPHAESTUS memasang loader + tombol spawn-nya; sesudah itu aset bisa dimunculkan di semua dunia"
+  ],
+  "aset": [
+    {"id":"jantung","nama":"Jantung berdenyut","kategori":"tubuh manusia","jenis":"prosedural","status":"tersedia","sumber":"buatan HEPHAESTUS","lisensi":"milik OLF"},
+    {"id":"pohon","nama":"Pohon pinus","kategori":"alam","jenis":"prosedural","status":"tersedia","sumber":"buatan HEPHAESTUS","lisensi":"milik OLF"},
+    {"id":"batu","nama":"Batu","kategori":"alam","jenis":"prosedural","status":"tersedia","sumber":"buatan HEPHAESTUS","lisensi":"milik OLF"},
+    {"id":"kursi","nama":"Kursi podcast","kategori":"studio","jenis":"prosedural","status":"tersedia","sumber":"buatan HEPHAESTUS","lisensi":"milik OLF"},
+    {"id":"mic","nama":"Mic podcast","kategori":"studio","jenis":"prosedural","status":"tersedia","sumber":"buatan HEPHAESTUS","lisensi":"milik OLF"},
+    {"id":"bendera","nama":"Bendera OLF","kategori":"brand","jenis":"prosedural","status":"tersedia","sumber":"buatan HEPHAESTUS","lisensi":"milik OLF"},
+    {"id":"tanaman","nama":"Tanaman pot","kategori":"rumah","jenis":"prosedural","status":"tersedia","sumber":"buatan HEPHAESTUS","lisensi":"milik OLF"},
+    {"id":"sofa","nama":"Sofa","kategori":"rumah","jenis":"prosedural","status":"tersedia","sumber":"buatan HEPHAESTUS","lisensi":"milik OLF"},
+    {"id":"karakter-liam","nama":"Karakter LIAM final","kategori":"karakter","jenis":"model dari APOLLO","status":"menunggu kiriman APOLLO","sumber":"APOLLO (character sheet)","lisensi":"milik OLF"},
+    {"id":"karakter-divisi","nama":"Karakter divisi (ATHENA, HEPHAESTUS, ARES, APOLLO, ORPHEUS, HERMES)","kategori":"karakter","jenis":"model dari APOLLO","status":"menunggu kiriman APOLLO","sumber":"APOLLO","lisensi":"milik OLF"}
+  ],
+  "dunia": ["Kantor Studio (pusat kontrol + portal)", "Gunung Olympus", "Hutan", "Laut & Pantai", "Rumah Sakit (ruang jantung)", "Rumah"],
+  "akses": "Target: hanya Olympus Forge yang bisa masuk, orang lain tidak. Jalur: Cloudflare Pages + Cloudflare Access (login email daftar putih divisi). GitHub Pages publik hanya untuk audit prototipe sementara."
+}

@@ -888,8 +888,152 @@ function teleport(to) {
 document.querySelectorAll('#teleport button').forEach((btn) => {
   btn.addEventListener('click', () => teleport(btn.dataset.zone));
 });
+
+
+// ---------- Pusat Kontrol kantor + Perpustakaan Aset ----------
+// Gedung/kantor adalah pusat kontrol semua dunia. Aset dikumpulkan sekali
+// di perpustakaan (assets/manifest.json), lalu APOLLO tinggal memunculkan
+// aset yang dibutuhkan di dunia mana pun, tanpa render ulang dunia:
+// bahas jantung tinggal tambah jantung, alat lain sudah tersedia.
+{
+  const control = new THREE.Group();
+  control.position.set(-8.7, 0, 4.6); control.rotation.y = 0.85;
+  scene.add(control);
+  control.add(box(3.6, 0.1, 1.1, mat(0x1d1d27, 0.5, 0.3), 0, 0.82, 0));
+  control.add(box(3.4, 0.78, 0.9, mat(0x14141c, 0.7), 0, 0.4, 0));
+  const zonesTex = canvasTexture(1200, 560, (g, w, h) => {
+    g.fillStyle = '#0a1220'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#ffd977'; g.font = '800 62px system-ui, sans-serif'; g.textAlign = 'left';
+    g.fillText('PUSAT KONTROL OLF', 44, 92);
+    g.font = '600 46px system-ui, sans-serif';
+    const rows = [['Kantor Studio', '#ffd977'], ['Gunung · Hutan · Laut', '#7be495'],
+      ['Rumah Sakit · Rumah', '#ff8a8a'], ['Perpustakaan Aset', '#9fd8ff']];
+    rows.forEach(([txt, col], i) => {
+      g.fillStyle = col; g.beginPath(); g.arc(70, 185 + i * 88, 15, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#f5f1e6'; g.fillText(txt, 115, 202 + i * 88);
+    });
+  });
+  const bigScreen = new THREE.Mesh(new THREE.PlaneGeometry(3.5, 1.63),
+    new THREE.MeshStandardMaterial({ map: zonesTex, emissive: 0xffffff, emissiveMap: zonesTex, emissiveIntensity: 0.85 }));
+  bigScreen.position.set(0, 2.15, -0.55); control.add(bigScreen);
+  control.add(box(3.66, 1.79, 0.07, DARK, 0, 2.15, -0.6));
+  control.add(box(1.1, 0.05, 0.38, DARK, -0.7, 0.9, 0.15));
+  control.add(box(1.1, 0.05, 0.38, DARK, 0.75, 0.9, 0.15));
+  const sign = labelSprite('PUSAT KONTROL', 'gedung kantor OLF', '#ffd977');
+  sign.scale.set(2.6, 0.81, 1); sign.position.set(0, 3.55, -0.4);
+  control.add(sign);
+}
+
+// --- dunia Rumah ---
+ZONES.rumah = { center: new THREE.Vector3(400, 0, 0), label: 'Rumah' };
+{
+  const c = ZONES.rumah.center, g = new THREE.Group(); g.position.copy(c); scene.add(g);
+  g.add(cyl(17, 18, 0.4, mat(0x4a7a45, 1), 0, -0.2, 0, 44));
+  const house = new THREE.Group(); house.position.set(0, 0, -4.6); g.add(house);
+  house.add(box(9.5, 3.6, 6.5, mat(0xf0e6d2, 0.9), 0, 1.8, 0));
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(7.4, 2.7, 4), mat(0x8a3b2a, 0.9));
+  roof.position.y = 4.95; roof.rotation.y = Math.PI / 4; roof.scale.z = 0.72; roof.castShadow = true;
+  house.add(roof);
+  house.add(box(1.25, 2.5, 0.12, mat(0x5a3d22, 0.85), 0, 1.25, 3.3));
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), GOLD);
+  knob.position.set(0.42, 1.25, 3.42); house.add(knob);
+  for (const x of [-3.1, 3.1]) {
+    const win = box(1.7, 1.5, 0.1, new THREE.MeshStandardMaterial({ color: 0xbfe3f2, emissive: 0x9fd8ff, emissiveIntensity: 0.35 }), x, 2.1, 3.3, false);
+    house.add(win, box(1.86, 0.1, 0.12, GOLD, x, 2.9, 3.32, false));
+  }
+  g.add(box(2.0, 0.07, 5.4, mat(0xd8c9a8, 1), 0, 0.035, 2.2));
+  tree(-8.5, 2.5, 1.15, g); tree(8.8, 1.5, 1.0, g); tree(-10.5, -4, 1.3, g); tree(10.8, -4.5, 1.25, g);
+  for (let i = 0; i < 18; i++) {
+    const flower = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8),
+      mat([0xff6b9d, 0xffd977, 0xff8a5e, 0xc9b8ff][i % 4], 0.7));
+    flower.position.set(-7 + rnd() * 14, 0.18, 0.5 + rnd() * 6.5);
+    g.add(flower);
+  }
+  const bench = new THREE.Group(); bench.position.set(4.6, 0, 3.4); bench.rotation.y = -0.4;
+  bench.add(box(2.0, 0.1, 0.55, mat(0x7a5230, 0.9), 0, 0.48, 0));
+  bench.add(box(2.0, 0.55, 0.09, mat(0x7a5230, 0.9), 0, 0.85, -0.26));
+  bench.add(box(0.1, 0.48, 0.5, DARK, -0.85, 0.24, 0), box(0.1, 0.48, 0.5, DARK, 0.85, 0.24, 0));
+  g.add(bench);
+  zoneSign('RUMAH', 'dunia konten', c.x, 7.3, c.z - 4.6, '#ffd9a0');
+  portalRing(c.x + 8.6, 0, c.z + 6.2, 'studio', 0xffd9a0);
+  zoneSign('KANTOR', 'portal pulang', c.x + 8.6, 3.0, c.z + 6.2);
+}
+
+// --- perpustakaan aset: builder prosedural yang bisa dimunculkan di mana saja ---
+function buildHeart(scale = 0.62) {
+  const g = new THREE.Group();
+  const heartMat = mat(0xc22030, 0.42, 0.08);
+  const body = new THREE.Group(); body.position.y = 1.15; g.add(body);
+  const lobeL = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 20), heartMat);
+  lobeL.position.set(-0.42, 0.42, 0); lobeL.castShadow = true;
+  const lobeR = lobeL.clone(); lobeR.position.x = 0.42;
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.78, 1.55, 24), heartMat);
+  tip.rotation.x = Math.PI; tip.rotation.z = 0.22; tip.position.set(0.08, -0.42, 0); tip.castShadow = true;
+  const aorta = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.15, 12, 24, Math.PI), mat(0xa01828, 0.5));
+  aorta.position.set(-0.1, 0.95, 0);
+  body.add(lobeL, lobeR, tip, aorta);
+  g.add(cyl(0.8, 0.95, 0.4, mat(0x24365e, 0.6), 0, 0.2, 0, 28));
+  animatedProps.push((t) => {
+    if (!g.parent) return;
+    body.scale.setScalar(1 + Math.max(0, Math.sin(t * 4.4)) ** 3 * 0.13);
+  });
+  g.scale.setScalar(scale);
+  return g;
+}
+const ASSET_BUILDERS = {
+  jantung: () => buildHeart(0.85),
+  pohon: () => { const g = new THREE.Group(); tree(0, 0, 1.0, g); return g; },
+  batu: () => {
+    const g = new THREE.Group();
+    const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.65), mat(0x8a8f96, 1));
+    rock.position.y = 0.5; rock.castShadow = true; g.add(rock); return g;
+  },
+  kursi: () => chair(0, 0, 0),
+  mic: () => { const g = new THREE.Group(); const m = mic(0, 0, 0); m.position.y = 0; g.add(m); g.add(cyl(0.3, 0.38, 0.06, DARK, 0, 0.03, 0, 18)); return g; },
+  bendera: () => {
+    const g = new THREE.Group();
+    g.add(cyl(0.035, 0.035, 3.0, DARK, 0, 1.5, 0, 8));
+    const flag = box(1.25, 0.72, 0.03, mat(0xc99b3f, 0.7), 0.65, 2.6, 0); g.add(flag);
+    animatedProps.push((t) => { if (g.parent) flag.rotation.y = Math.sin(t * 2.4) * 0.22; });
+    return g;
+  },
+  tanaman: () => plant(0, 0, 1),
+  sofa: () => {
+    const g = new THREE.Group();
+    g.add(box(2.3, 0.55, 0.95, mat(0x35507a, 0.9), 0, 0.45, 0));
+    g.add(box(2.3, 0.85, 0.24, mat(0x35507a, 0.9), 0, 0.95, -0.38));
+    g.add(box(0.28, 0.75, 0.95, mat(0x2c4468, 0.9), -1.12, 0.68, 0));
+    g.add(box(0.28, 0.75, 0.95, mat(0x2c4468, 0.9), 1.12, 0.68, 0));
+    return g;
+  },
+};
+let spawnedCount = 0;
+function spawnAsset(key) {
+  const builder = ASSET_BUILDERS[key];
+  if (!builder) return;
+  const asset = builder();
+  const angle = liam.root.rotation.y;
+  asset.position.set(
+    liam.root.position.x + Math.sin(angle) * 2.3,
+    0,
+    liam.root.position.z + Math.cos(angle) * 2.3,
+  );
+  asset.rotation.y = angle + Math.PI;
+  scene.add(asset);
+  spawnedCount++;
+  say(`Aset "${key}" ditambahkan di ${ZONES[currentZone].label}. Tinggal nonten, dunia tidak di-render ulang.`, 3.4);
+}
+document.querySelectorAll('#assets button[data-asset]').forEach((btn) => {
+  btn.addEventListener('click', () => spawnAsset(btn.dataset.asset));
+});
+const assetsPanel = document.getElementById('assets');
+document.getElementById('btn-assets').addEventListener('click', () => {
+  assetsPanel.hidden = !assetsPanel.hidden;
+});
+
 // tautan langsung per dunia, mis. ?zone=gunung (untuk audit / dibagikan)
 const startZone = new URLSearchParams(location.search).get('zone');
+if (new URLSearchParams(location.search).get('assets')) document.getElementById('assets').hidden = false;
 if (startZone && ZONES[startZone] && startZone !== 'studio') {
   setTimeout(() => teleport(startZone), 350);
 }

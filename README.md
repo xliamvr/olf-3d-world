@@ -41,17 +41,34 @@ tinggal nonten di sana, tidak membangun ulang dunia tiap konten:
 - Laut & Pantai: air berombak, perahu layar bergoyang, palem.
 - Rumah Sakit: ruang jantung, jantung 3D besar berdenyut sebagai subjek
   explainer, monitor ECG, ranjang pasien, palang merah.
+- Rumah: bangunan rumah, taman bunga, bangku, pepohonan.
+
+Gedung/kantor adalah pusat kontrolnya: layar Pusat Kontrol OLF di studio
+memantau semua dunia, ring portal isekai di dinding depan untuk teleport.
+
+## Perpustakaan Aset
+
+Aset dikumpulkan sekali di `assets/manifest.json` (+ model .glb dari
+Blender/3ds di `assets/models/`). Di dalam dunia, tombol Perpustakaan Aset
+memunculkan aset di depan LIAM di dunia mana pun: jantung berdenyut, pohon,
+batu, kursi/mic podcast, bendera OLF, tanaman, sofa. APOLLO tinggal tambah
+aset yang dibahas (mis. jantung), dunia tidak di-render ulang.
 
 Tiap dunia punya portal pulang ke Kantor. Tautan langsung per dunia:
-`?zone=gunung`, `?zone=hutan`, `?zone=laut`, `?zone=rs`.
+`?zone=gunung`, `?zone=hutan`, `?zone=laut`, `?zone=rs`, `?zone=rumah`.
 
 ## Bentuk yang dipilih
 
-Repo GitHub + GitHub Pages (website 3D), bukan aplikasi native dulu:
-LIAM dan penonton masuk cukup klik link dari HP, tanpa install dan tanpa
-review store, update langsung ke-push. Aplikasi native dipertimbangkan
-nanti bila butuh performa puncak, offline, atau AR iPhone penuh.
-Jalur WebXR disiapkan untuk headset Quest dari browser.
+Website 3D, bukan aplikasi native dulu: masuk cukup klik link dari HP,
+tanpa install dan tanpa review store, update langsung ke-push. Aplikasi
+native dipertimbangkan nanti bila butuh performa puncak, offline, atau
+AR iPhone penuh. Jalur WebXR disiapkan untuk headset Quest dari browser.
+
+Akses privat (keputusan LIAM 1 Jan 2027): hanya Olympus Forge yang bisa
+masuk, orang lain tidak. Target hosting Cloudflare Pages + Cloudflare
+Access (login email daftar putih divisi). GitHub Pages saat ini publik dan
+hanya untuk audit prototipe sementara; sesudah Access siap, Pages publik
+dimatikan dan repo dijadikan privat.
 
 ## Tahap 2 (rencana)
 

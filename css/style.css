@@ -32,3 +32,12 @@ html,body{height:100%;overflow:hidden;background:#0b0b10;font-family:Inter,syste
   #outfit{bottom:calc(226px + env(safe-area-inset-bottom))}
   #hint{display:none}
 }
+
+#btn-assets{position:fixed;left:14px;top:calc(76px + env(safe-area-inset-top));border:1px solid rgba(216,180,90,.6);background:rgba(12,12,18,.78);color:#ffd977;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px);z-index:4}
+#assets{position:fixed;left:14px;top:calc(122px + env(safe-area-inset-top));width:min(88vw,340px);background:rgba(12,12,18,.92);border:1px solid rgba(216,180,90,.55);border-radius:18px;padding:16px;backdrop-filter:blur(10px);z-index:4}
+#assets h2{font-size:15px;letter-spacing:.06em;color:#ffd977;margin-bottom:6px}
+#assets p{font-size:12.5px;line-height:1.5;color:#efe6cf}
+.asset-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.asset-grid button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#f5f1e6;border-radius:12px;padding:11px 8px;font-size:12.5px;font-weight:700;cursor:pointer}
+.asset-grid button:active{transform:scale(.97);border-color:#d8b45a}
+#assets .asset-note{font-size:11px;opacity:.85}
