@@ -1,0 +1,10 @@
+{
+  "name": "Studio Metaverse Olympus Forge",
+  "short_name": "OLF 3D World",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b0b10",
+  "theme_color": "#0b0b10",
+  "icons": []
+}

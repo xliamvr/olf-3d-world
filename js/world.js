@@ -20,7 +20,7 @@ try {
   document.getElementById('fallback').hidden = false;
   throw e;
 }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 820 ? 1.8 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1581,3 +1581,20 @@ addEventListener('resize', () => {
 
 tick();
 document.getElementById('loading').style.display = 'none';
+
+// ---------- sembunyikan tombol + layar penuh (semua device) ----------
+document.getElementById('btn-hide-ui').addEventListener('click', (e) => {
+  const hidden = document.body.classList.toggle('ui-hidden');
+  e.currentTarget.textContent = hidden ? 'Tampilkan Tombol' : 'Sembunyikan Tombol';
+});
+document.getElementById('btn-fullscreen').addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    else say('Layar penuh belum didukung browser ini. Di iPhone pakai Tambah ke Layar Utama.', 3.6);
+  } catch { say('Layar penuh ditolak browser. Coba lagi atau Tambah ke Layar Utama.', 3.6); }
+});
+addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() === 'h') document.getElementById('btn-hide-ui').click();
+  if (e.key.toLowerCase() === 'f') document.getElementById('btn-fullscreen').click();
+});
