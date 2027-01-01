@@ -250,22 +250,24 @@ const scheduleTex = canvasTexture(1100, 1400, (g, w, h) => {
   g.fillStyle = '#14141c'; g.fillRect(0, 0, w, h);
   g.strokeStyle = '#c99b3f'; g.lineWidth = 8; g.strokeRect(22, 22, w - 44, h - 44);
   g.textAlign = 'center'; g.fillStyle = '#ffd977';
-  g.font = '800 84px Georgia, serif';
-  g.fillText('JADWAL', w / 2, 150);
-  g.fillText('KONTEN HARI INI', w / 2, 250);
-  g.fillStyle = '#f5f1e6'; g.font = '700 62px system-ui, sans-serif';
-  g.fillText('The Daily Unlocked', w / 2, 470);
-  g.font = '500 48px system-ui, sans-serif'; g.fillStyle = '#cfc6ae';
-  g.fillText('podcast · ruang podcast', w / 2, 545);
-  g.fillStyle = '#f5f1e6'; g.font = '700 62px system-ui, sans-serif';
-  g.fillText('SeleVerse', w / 2, 760);
-  g.font = '500 48px system-ui, sans-serif'; g.fillStyle = '#cfc6ae';
-  g.fillText('video · panggung konten', w / 2, 835);
-  g.strokeStyle = 'rgba(201,155,63,.6)'; g.lineWidth = 3;
-  g.beginPath(); g.moveTo(120, 960); g.lineTo(w - 120, 960); g.stroke();
-  g.fillStyle = '#ffd977'; g.font = '600 46px system-ui, sans-serif';
-  g.fillText('Jam tayang menunggu', w / 2, 1080);
-  g.fillText('data produksi APOLLO', w / 2, 1150);
+  g.font = '800 76px Georgia, serif';
+  g.fillText('JADWAL KONTEN', w / 2, 140);
+  g.fillStyle = '#f5f1e6'; g.font = '600 46px system-ui, sans-serif';
+  g.fillText('Jumat, 1 Januari 2027 · dari APOLLO', w / 2, 215);
+  const rows = [
+    ['06.30', 'Kopi & alarm ngantuk', 'Facebook tayang 09.24 WIB'],
+    ['13.00', 'Warna kembang api dari logam', 'Facebook 14.19 WIB · 3 platform'],
+    ['19.00', 'Way Kambas', 'Gajah & konflik lokal'],
+  ];
+  rows.forEach(([jam, judul, sub], i) => {
+    const y = 380 + i * 300;
+    g.fillStyle = '#ffd977'; g.font = '800 84px system-ui, sans-serif';
+    g.fillText(jam, w / 2, y);
+    g.fillStyle = '#f5f1e6'; g.font = '700 54px system-ui, sans-serif';
+    g.fillText(judul, w / 2, y + 82);
+    g.fillStyle = '#cfc6ae'; g.font = '500 44px system-ui, sans-serif';
+    g.fillText(sub, w / 2, y + 150);
+  });
 });
 const schedule = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 3.18),
   new THREE.MeshStandardMaterial({ map: scheduleTex, emissive: 0xffffff, emissiveMap: scheduleTex, emissiveIntensity: 0.55 }));

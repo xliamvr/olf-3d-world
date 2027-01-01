@@ -24,8 +24,9 @@ Jalur WebXR disiapkan untuk headset Quest dari browser pada tahap berikut.
   (joystick/WASD + Q/E naik-turun) tanpa menggerakkan karakter.
 - Ruang podcast: meja bundar, dua kursi, dua mic boom, layar latar
   The Daily Unlocked.
-- Papan jadwal konten hari ini di dinding kanan. Jam tayang menunggu
-  data produksi APOLLO, tidak dikarang.
+- Papan jadwal konten di dinding kanan, terisi jadwal Jumat 1 Januari 2027
+  dari APOLLO (06.30 kopi & alarm ngantuk, 13.00 warna kembang api dari
+  logam, 19.00 Way Kambas).
 
 Semua aset prosedural buatan sendiri, legal, tanpa unduhan model.
 Wordmark dinding masih teks; file logo resmi Olympus Forge belum dipasang.
