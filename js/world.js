@@ -1116,9 +1116,9 @@ ZONES.toko = { center: new THREE.Vector3(480, 0, 0), label: 'Toko 3D OLForge Stu
 ZONES.kota = { center: new THREE.Vector3(560, 0, 0), label: 'Kota Olympus' };
 {
   const c = ZONES.kota.center, g = new THREE.Group(); g.position.copy(c); scene.add(g);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(96, 96), mat(0x3d5a3a, 1));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(96, 96), mat(0x4a5a48, 1));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; ground.receiveShadow = true; g.add(ground);
-  const asphalt = mat(0x2b2b31, 0.95), sidewalk = mat(0x9a958c, 1), lineMat = mat(0xf5e9c8, 0.8);
+  const asphalt = mat(0x33303a, 0.95), sidewalk = mat(0xd8cfb8, 1), lineMat = mat(0xe9c766, 0.8); // jalan batu kerajaan, garis emas
   // jalan silang utama + jalan melingkar blok
   for (const [w, d, x, z] of [[9, 96, 0, 0], [96, 9, 0, 0], [7, 96, -24, 0], [7, 96, 24, 0], [96, 7, 0, -24], [96, 7, 0, 24]]) {
     const road = new THREE.Mesh(new THREE.PlaneGeometry(w, d), asphalt);
@@ -1144,14 +1144,47 @@ ZONES.kota = { center: new THREE.Vector3(560, 0, 0), label: 'Kota Olympus' };
       ctx.fillRect(18 + col * 46, 20 + r * 40, 30, 24);
     }
   });
-  function building(x, z, w, d, h, color, name, sub, enterTo) {
+  function building(x, z, w, d, h, color, name, sub, enterTo, district = 'olympus') {
     const b = new THREE.Group(); b.position.set(x, 0, z); g.add(b);
     b.add(box(w + 1.6, 0.18, d + 1.6, sidewalk, 0, 0.09, 0));
     const tower = box(w, h, d, mat(color, 0.85), 0, h / 2, 0); b.add(tower);
     const wins = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.92, h * 0.92),
       new THREE.MeshStandardMaterial({ map: winTex, transparent: true, emissive: 0xffffff, emissiveMap: winTex, emissiveIntensity: 0.35 }));
     wins.position.set(0, h / 2, d / 2 + 0.03); b.add(wins);
-    b.add(box(w + 0.5, 0.4, d + 0.5, mat(0x23232c, 0.8), 0, h + 0.2, 0));
+    b.add(box(w + 0.5, 0.4, d + 0.5, mat(district === 'tartarus' ? 0x17101f : 0x8a6a2a, 0.8), 0, h + 0.2, 0));
+    if (district === 'olympus') {
+      // kolom Yunani marmer + lis emas di muka gedung
+      for (let i = -2; i <= 2; i++) {
+        const col = cyl(0.34, 0.4, Math.min(h, 7), mat(0xf2ead8, 0.7), i * (w / 5), Math.min(h, 7) / 2, d / 2 + 0.85, 12);
+        b.add(col);
+        b.add(box(0.95, 0.32, 0.95, GOLD, i * (w / 5), Math.min(h, 7) + 0.16, d / 2 + 0.85, false));
+      }
+      const ped = new THREE.Mesh(new THREE.ConeGeometry(w * 0.62, 1.5, 4), mat(0xf2ead8, 0.75));
+      ped.position.set(0, Math.min(h, 7) + 1.05, d / 2 + 0.85); ped.rotation.y = Math.PI / 4; ped.scale.z = 0.32; ped.castShadow = true; b.add(ped);
+    } else if (district === 'asgard') {
+      // menara runcing emas Asgardian
+      for (const sx of [-1, 1]) {
+        const spire = new THREE.Mesh(new THREE.ConeGeometry(1.15, 4.6, 8),
+          new THREE.MeshStandardMaterial({ color: 0xc99b3f, roughness: 0.35, metalness: 0.65 }));
+        spire.position.set(sx * (w / 2 - 0.8), h + 2.3, 0); spire.castShadow = true; b.add(spire);
+        b.add(cyl(0.75, 0.9, 1.6, mat(0xe8dcc0, 0.8), sx * (w / 2 - 0.8), h + 0.4, 0, 10));
+      }
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 12),
+        new THREE.MeshStandardMaterial({ color: 0xffd977, emissive: 0xffb63f, emissiveIntensity: 1.1 }));
+      orb.position.set(0, h + 1.15, 0); b.add(orb);
+    } else if (district === 'tartarus') {
+      // batu hitam ungu + retakan lava menyala
+      for (let i = 0; i < 5; i++) {
+        const crack = box(0.16, h * (0.35 + rnd() * 0.4), 0.06,
+          new THREE.MeshStandardMaterial({ color: 0xff5a2a, emissive: 0xff3d00, emissiveIntensity: 1.6 }),
+          -w / 2 + 1 + rnd() * (w - 2), h * 0.35, d / 2 + 0.06, false);
+        crack.rotation.z = (rnd() - 0.5) * 0.5; b.add(crack);
+      }
+      for (const sx of [-1, 1]) {
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.7, 3.2, 6), mat(0x241631, 0.9));
+        spike.position.set(sx * (w / 2 - 0.5), h + 1.4, 0); spike.castShadow = true; b.add(spike);
+      }
+    }
     if (name) {
       const lbl = labelSprite(name, sub, '#ffd977');
       lbl.scale.set(4.6, 1.44, 1); lbl.position.set(x, h + 1.7, z); scene.add(lbl);
@@ -1166,25 +1199,27 @@ ZONES.kota = { center: new THREE.Vector3(560, 0, 0), label: 'Kota Olympus' };
     }
     return b;
   }
-  building(-13, -13, 11, 9, 15, 0x2a2a36, 'OLYMPUS FORGE', 'kantor studio · masuk', 'studio');
-  building(13, -13, 11, 9, 10, 0xf0e6d2, 'OLForge STUDIO', 'toko 3D · masuk', 'toko');
-  building(-13, 13, 11, 9, 8, 0xe8ecef, 'RUMAH SAKIT', 'ruang jantung · masuk', 'rs');
-  building(13, 13, 9, 8, 5.5, 0xf0e6d2, 'RUMAH LIAM', 'masuk', 'rumah');
-  building(-36, -13, 10, 9, 19, 0x35405a, '', '');
-  building(36, -13, 10, 9, 13, 0x4a3a52, '', '');
-  building(-36, 13, 10, 9, 11, 0x2e4a44, '', '');
-  building(36, 13, 10, 9, 17, 0x5a4632, '', '');
-  building(-13, -36, 11, 9, 12, 0x3a3f4a, '', '');
-  building(13, -36, 11, 9, 20, 0x2c3444, '', '');
-  building(-13, 36, 11, 9, 9, 0x54443a, '', '');
-  building(13, 36, 11, 9, 14, 0x33473e, '', '');
+  building(-13, -13, 11, 9, 15, 0xf2ead8, 'OLYMPUS FORGE', 'istana kantor studio · masuk', 'studio', 'olympus');
+  building(13, -13, 11, 9, 10, 0xe8dcc0, 'OLForge STUDIO', 'toko 3D Asgard · masuk', 'toko', 'asgard');
+  building(-13, 13, 11, 9, 8, 0xe8ecef, 'RUMAH SAKIT', 'ruang jantung · masuk', 'rs', 'olympus');
+  building(13, 13, 9, 8, 5.5, 0xf0e6d2, 'RUMAH LIAM', 'Asgard · masuk', 'rumah', 'asgard');
+  building(-36, -13, 10, 9, 19, 0x241631, '', '', null, 'tartarus');
+  building(36, -13, 10, 9, 13, 0xe8dcc0, '', '', null, 'asgard');
+  building(-36, 13, 10, 9, 11, 0x1d1428, '', '', null, 'tartarus');
+  building(36, 13, 10, 9, 17, 0xf2ead8, '', '', null, 'asgard');
+  building(-13, -36, 11, 9, 12, 0xf2ead8, '', '', null, 'olympus');
+  building(13, -36, 11, 9, 20, 0xe8dcc0, '', '', null, 'asgard');
+  building(-13, 36, 11, 9, 9, 0x241631, '', '', null, 'tartarus');
+  building(13, 36, 11, 9, 14, 0xf2ead8, '', '', null, 'olympus');
   // lampu jalan + pohon kota + mobil parkir sederhana
   for (const [x, z] of [[-5.6, -14], [5.6, -14], [-5.6, 14], [5.6, 14], [-14, -5.6], [14, -5.6], [-14, 5.6], [14, 5.6], [-5.6, -32], [5.6, 32], [-32, 5.6], [32, -5.6]]) {
     const lamp = new THREE.Group(); lamp.position.set(x, 0, z); g.add(lamp);
     lamp.add(cyl(0.06, 0.08, 3.6, DARK, 0, 1.8, 0, 8));
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10),
-      new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xffc37a, emissiveIntensity: 1.6 }));
-    bulb.position.y = 3.7; lamp.add(bulb);
+    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.72, 10),
+      new THREE.MeshStandardMaterial({ color: 0xffa63f, emissive: 0xff7a1a, emissiveIntensity: 2.0, transparent: true, opacity: 0.92 }));
+    flame.position.y = 3.95; lamp.add(flame);
+    lamp.add(cyl(0.3, 0.18, 0.22, GOLD, 0, 3.62, 0, 10));
+    animatedProps.push((t) => { const f = 1 + Math.sin(t * 9 + x * 3 + z) * 0.16; flame.scale.set(f, 1 + Math.sin(t * 11 + z * 2) * 0.2, f); });
   }
   for (const [x, z] of [[-7, -20], [7, -20], [-7, 20], [7, 20], [-20, -7], [20, -7], [-20, 7], [20, 7], [-7, -36], [7, 36]]) tree(x, z, 0.85, g);
   const carCols = [0xc0392b, 0x2456a6, 0xe8e8e8, 0x1c1c22, 0xc99b3f, 0x2e7a5a];
@@ -1197,7 +1232,34 @@ ZONES.kota = { center: new THREE.Vector3(560, 0, 0), label: 'Kota Olympus' };
       wheel.rotation.z = Math.PI / 2; car.add(wheel);
     }
   });
-  zoneSign('KOTA OLYMPUS', 'dunia terbuka Olympus Forge', c.x, 8.5, c.z - 18);
+  // gerbang distrik: Bifrost Asgard di timur, gerbang Tartarus di barat,
+  // kuil Olympus di plaza tengah
+  const rainbow = [0xff4d4d, 0xff9a3d, 0xffd93d, 0x5ad65a, 0x3da6ff, 0x9d5aff];
+  rainbow.forEach((col, i) => {
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(7.5 - i * 0.42, 0.21, 8, 40, Math.PI),
+      new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.85, roughness: 0.4 }));
+    arc.position.set(24, 0.2, 0); arc.rotation.y = Math.PI / 2; g.add(arc);
+  });
+  zoneSign('ASGARD', 'distrik emas · Bifrost', c.x + 24, 9.6, c.z, '#ffd977');
+  for (const sz of [-1, 1]) {
+    const pillar = box(1.3, 8.5, 1.3, mat(0x1d1428, 0.9), -24, 4.25, sz * 4.6); g.add(pillar);
+    const pflame = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.7, 10),
+      new THREE.MeshStandardMaterial({ color: 0x9d5aff, emissive: 0x7a2aff, emissiveIntensity: 2.0, transparent: true, opacity: 0.92 }));
+    pflame.position.set(-24, 9.4, sz * 4.6); g.add(pflame);
+    animatedProps.push((t) => { pflame.scale.y = 1 + Math.sin(t * 8 + sz * 2) * 0.22; });
+  }
+  g.add(box(1.1, 1.0, 10.6, mat(0x241631, 0.9), -24, 8.9, 0));
+  zoneSign('TARTARUS', 'distrik gelap · lava ungu', c.x - 24, 11.2, c.z, '#c99aff');
+  for (const [qx, qz] of [[-6.8, -6.8], [6.8, -6.8], [-6.8, 6.8], [6.8, 6.8]]) {
+    g.add(cyl(0.42, 0.5, 5.6, mat(0xf2ead8, 0.7), qx, 2.8, qz, 14));
+    g.add(box(1.15, 0.36, 1.15, GOLD, qx, 5.78, qz, false));
+    g.add(box(1.15, 0.36, 1.15, mat(0xd8cfb8, 0.8), qx, 0.18, qz, false));
+  }
+  const plazaRing = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.09, 10, 56),
+    new THREE.MeshStandardMaterial({ color: 0xffd977, emissive: 0xffb63f, emissiveIntensity: 1.2 }));
+  plazaRing.rotation.x = Math.PI / 2; plazaRing.position.y = 0.06; g.add(plazaRing);
+  zoneSign('OLYMPUS', 'plaza kerajaan Olympus Forge', c.x, 8.2, c.z - 9);
+  zoneSign('KOTA OLYMPUS', 'kerajaan Olympus · Asgard · Tartarus', c.x, 10.5, c.z - 18);
 }
 
 // ---------- karakter LIAM v3 dari APOLLO (uji loader, belum final) ----------
