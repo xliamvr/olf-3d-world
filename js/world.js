@@ -254,11 +254,11 @@ const scheduleTex = canvasTexture(1100, 1400, (g, w, h) => {
   g.font = '800 76px Georgia, serif';
   g.fillText('JADWAL KONTEN', w / 2, 140);
   g.fillStyle = '#f5f1e6'; g.font = '600 46px system-ui, sans-serif';
-  g.fillText('Jumat, 1 Januari 2027 · dari APOLLO', w / 2, 215);
+  g.fillText('Sabtu, 2 Januari 2027 · dari APOLLO', w / 2, 215);
   const rows = [
-    ['06.30', 'Kopi & alarm ngantuk', 'Facebook tayang 09.24 WIB'],
-    ['13.00', 'Warna kembang api dari logam', 'Facebook 14.19 WIB · 3 platform'],
-    ['19.00', 'Way Kambas', 'Gajah & konflik lokal'],
+    ['06.30', 'Langit biru Rayleigh', 'Tayang 3 platform · FB 07.34 WIB'],
+    ['13.00', 'Otak memakai ±20% energi', 'Terjadwal'],
+    ['19.00', 'Lumpur Lapindo Porong', 'Pembanding konflik lokal · Terjadwal'],
   ];
   rows.forEach(([jam, judul, sub], i) => {
     const y = 380 + i * 300;
